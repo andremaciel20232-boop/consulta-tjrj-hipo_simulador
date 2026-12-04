@@ -24,6 +24,8 @@ npm install      # uma vez
 npm run build    # gera index.html a partir de src/
 ```
 
-Depois é só enviar o `index.html` gerado para o repositório (como antes). Para atualizar os dados da planilha, edite `src/data.js` e rode o build novamente.
+Depois é só enviar o `index.html` gerado para o repositório (como antes).
+
+**Automático:** o fluxo `.github/workflows/build.yml` gera e publica o `index.html` sozinho sempre que algo em `src/` muda na branch `main`. Assim basta editar os arquivos de `src/` (por exemplo `src/data.js`) pelo site do GitHub; o `index.html` é atualizado em cerca de 1 minuto. Para atualizar os dados da planilha, edite `src/data.js` e rode o build novamente.
 
 O `index.html` publicado é sempre o resultado do build; não o edite à mão.

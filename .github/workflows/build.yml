@@ -1,0 +1,39 @@
+name: Gerar index.html
+
+# Quando o código-fonte (src/, build.mjs) muda na branch main, gera o index.html e o publica.
+# Alterações do moderador no status.json não disparam este fluxo.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'build.mjs'
+      - 'package.json'
+      - 'package-lock.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Publicar index.html se mudou
+        run: |
+          if git diff --quiet -- index.html; then
+            echo "index.html já está atualizado."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add index.html
+            git commit -m "Gera index.html"
+            git push
+          fi
